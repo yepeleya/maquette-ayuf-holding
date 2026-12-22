@@ -178,7 +178,8 @@
               <div class="live-pill"><span class="live-dot" aria-hidden="true"></span> Derniers événements réalisés par AYUF Holding</div>
               <h2>Nos équipes en action sur les grands rendez-vous récents.</h2>
             </div>
-            <div class="events-controls-top">
+            <div id="event-controls-anchor" hidden></div>
+    <div class="events-controls-top">
               <div class="event-filters" role="tablist" aria-label="Filtrer les derniers événements">
                 <button class="event-chip active" type="button" role="tab" aria-selected="true" data-ev-filter="all">Tous</button>
                 <button class="event-chip" type="button" role="tab" aria-selected="false" data-ev-filter="sport">Sport &amp; Institutionnel</button>
@@ -228,6 +229,7 @@
           </div>
 
           <!-- Carrousel des derniers projets -->
+          <div id="mobile-event-controls"></div>
           <div class="carousel-bar">
             <div class="carousel-header">
               <span>Sélectionnez un événement pour lancer son immersion</span>
@@ -1131,6 +1133,31 @@ img.ayuf-zoomable:focus-visible{outline:3px solid #e6a354;outline-offset:3px}
     const box=document.createElement('div');
     if(target){target.insertAdjacentElement('afterend',box);box.className='project-extra-details';addProjectDetails(key,box)}
   };
+})();
+</script>
+
+
+<style>
+@media(max-width:760px){
+  .events-showcase-head{margin-bottom:18px}
+  .events-showcase .immersion-stage{display:flex;flex-direction:column;margin-bottom:16px}
+  .events-showcase .immersion-media{order:-1;min-height:clamp(220px,65vw,380px)}
+  .events-showcase .immersion-announce{padding:18px}
+  .events-showcase .stage-sequence{margin-top:12px}
+  #mobile-event-controls{margin:20px 0}
+  #mobile-event-controls .event-filters{display:flex;flex-wrap:wrap}
+}
+</style>
+<script>
+(() => {
+  const controls=document.querySelector('.events-controls-top');
+  const anchor=document.getElementById('event-controls-anchor');
+  const mobileTarget=document.getElementById('mobile-event-controls');
+  if(!controls||!anchor||!mobileTarget)return;
+  const query=matchMedia('(max-width:760px)');
+  const arrange=()=>query.matches?mobileTarget.appendChild(controls):anchor.after(controls);
+  arrange();
+  query.addEventListener('change',arrange);
 })();
 </script>
 
