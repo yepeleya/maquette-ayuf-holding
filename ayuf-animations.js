@@ -37,7 +37,7 @@
   `;
   document.head.append(css);
 
-  const BLOCS='.ap-places li,.solution,.case,.news-card,.product,.model-card,.category-card,.service-row,.contact-card,.spec,.feature-points>div,.check-row,.form-card,.side-card,.wide-cta,.partners,.article-content,.article-aside,.notice,.filters,.ap-awards li,.ap-team img,.ap-steps li,.real-gallery a,.project-gallery img,.catalog-top';
+  const BLOCS='.ap-places li,.solution,.case,.news-card,.product,.model-card,.category-card,.service-row,.contact-card,.spec,.feature-points>div,.check-row,.form-card,.side-card,.wide-cta,.partenaires,.article-content,.article-aside,.notice,.filters,.ap-awards li,.ap-team img,.ap-steps li,.real-gallery a,.project-gallery img,.catalog-top';
   const MEDIAS='.feature-photo,.detail-image,.leader-photo,.ap-portrait,.ap-carte';
   const TEXTES='.section-head p,.section-head .kicker,.section-head .text-link,.gallery-head p,.feature-text>p,.feature-text .kicker,.feature-subtitle,.feature-text>.btn,.ap-leader .kicker,.ap-bio p,.ap-map .kicker,.detail .kicker,.detail p';
   const DEPUIS_GAUCHE='.service-row,.spec,.feature-points>div,.check-row,.ap-awards li,.ap-steps li,.notice,.article-content,.form-card,.filters,.catalog-top';
@@ -126,6 +126,7 @@
     const delay=Math.min(rang,8)*.1,fini={clearProps:NETTOYER,delay};
     el.style.transition='none';
     if(el.matches('.ap-carte')){assembler(el);return}
+    if(el.matches('.partenaires')){montrerPartenaires(el);return}
     if(el.matches(MEDIAS)){
       gsap.set(el,{opacity:1});
       gsap.fromTo(el,{clipPath:'inset(50% 50% 50% 50% round 60px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:1.35,ease:'power4.inOut',...fini});
@@ -193,6 +194,29 @@
   [...lieuxCartes.map(p=>[p,p.dataset.lieu]),...$$('.ap-places li').map(l=>[l,nomLieu(l.textContent)])].forEach(([n,nom])=>{
     n.addEventListener('pointerenter',()=>soulever(nom,true));n.addEventListener('pointerleave',()=>soulever(nom,false));
   });
+
+  // ---------- Partenaires : chaque panneau passe à l'honneur à tour de rôle, la souris ou le doigt choisit
+  const scene=$('.partenaires'),panneaux=scene?$$('li',scene):[];
+  let enVue=false,retenu=false,pause=0;
+  const honorer=n=>panneaux.forEach(p=>p.classList.toggle('actif',p===n));
+  function montrerPartenaires(el){
+    honorer(null);gsap.set(el,{opacity:1});
+    gsap.fromTo(panneaux,{y:120,rotation:i=>i%2?7:-7,opacity:0},{y:0,rotation:0,opacity:1,duration:1,ease:'back.out(1.5)',stagger:.09,clearProps:'transform,opacity'});
+    gsap.fromTo($$('i',el),{scale:0},{scale:1,duration:.8,ease:'elastic.out(1,.5)',stagger:.09,delay:.35,clearProps:'transform'});
+    pause=Date.now()+1300;
+  }
+  if(scene){
+    new IntersectionObserver(v=>{enVue=v[0].isIntersecting},{threshold:.3}).observe(scene);
+    setInterval(()=>{
+      if(!enVue||retenu||document.hidden||Date.now()<pause)return;
+      honorer(panneaux[(panneaux.findIndex(p=>p.classList.contains('actif'))+1)%panneaux.length]);pause=Date.now()+2300;
+    },150);
+    panneaux.forEach(p=>{
+      p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){retenu=true;honorer(p)}});
+      p.addEventListener('click',()=>{honorer(p);pause=Date.now()+5000});
+    });
+    scene.addEventListener('pointerleave',()=>{retenu=false;pause=Date.now()+1200});
+  }
 
   // ---------- Accueil : bande de texte géante et bouton de défilement
   const accueil=document.getElementById('page-accueil'),bande=document.createElement('div');
