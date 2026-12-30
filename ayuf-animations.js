@@ -229,20 +229,26 @@
     gsap.to(cadreLogo,{...place,opacity:1,duration,ease:'power4.inOut',overwrite:true});
   }
   function montrerLogos(el){
-    const colonnes=getComputedStyle(el).gridTemplateColumns.split(' ').length,rang=i=>(i%colonnes+Math.floor(i/colonnes))*.09;
+    const rang=i=>(cases[i].offsetLeft/190+cases[i].offsetTop/120)*.06;
     gsap.set(el,{opacity:1});gsap.set(cadreLogo,{opacity:0});cases.forEach(c=>c.classList.remove('vif'));
-    gsap.fromTo(cases,{clipPath:'circle(0% at 50% 50%)',y:50},{clipPath:'circle(75% at 50% 50%)',y:0,duration:.95,ease:'power3.out',delay:rang,clearProps:'clipPath,transform'});
+    gsap.fromTo(cases,{clipPath:'circle(0% at 50% 50%)',y:50},{clipPath:'circle(75% at 50% 50%)',y:0,duration:.95,ease:'power3.out',delay:i=>rang(i),clearProps:'clipPath,transform'});
     gsap.fromTo(cases.map(c=>$('img',c)),{scale:.2,rotation:i=>i%2?25:-25},{scale:1,rotation:0,duration:1.1,ease:'back.out(2)',delay:i=>rang(i)+.12,clearProps:'transform'});
     murPause=Date.now()+1900;
   }
   if(mur){
     cadreLogo=document.createElement('li');cadreLogo.className='cadre';cadreLogo.setAttribute('aria-hidden','true');mur.append(cadreLogo);
     new IntersectionObserver(v=>{murVu=v[0].isIntersecting},{threshold:.15}).observe(mur);
+    const glissant=()=>mur.scrollWidth>mur.clientWidth+20;
+    mur.addEventListener('touchstart',()=>{murPause=Date.now()+5000},{passive:true});
     const visible=c=>{const b=c.getBoundingClientRect();return b.top>90&&b.bottom<innerHeight};
     setInterval(()=>{
       if(!murVu||murRetenu||document.hidden||Date.now()<murPause)return;
       const choix=cases.filter(c=>c!==vise&&visible(c));
-      if(choix.length)viser(gsap.utils.random(choix));
+      if(choix.length){
+        const c=glissant()?cases[(cases.indexOf(vise)+gsap.utils.random(3,6,1))%cases.length]:gsap.utils.random(choix);viser(c);
+        // Mur glissant (mobile et tablette) : il avance tout seul vers le logo choisi
+        if(glissant())mur.scrollTo({left:c.offsetLeft-(mur.clientWidth-c.offsetWidth)/2,behavior:'smooth'});
+      }
       murPause=Date.now()+1900;
     },150);
     cases.forEach(c=>{
