@@ -41,7 +41,7 @@
 
   const BLOCS='.solution,.case,.news-card,.product,.model-card,.category-card,.service-row,.contact-card,.spec,.feature-points>div,.check-row,.form-card,.side-card,.wide-cta,.partners,.article-content,.article-aside,.notice,.filters,.ap-awards li,.ap-team img,.ap-steps li,.real-gallery a,.project-gallery img,.catalog-top';
   const MEDIAS='.feature-photo,.detail-image,.leader-photo,.ap-portrait,.ayuf-carte';
-  const TEXTES='.section-head p,.section-head .kicker,.section-head .text-link,.gallery-head p,.feature-text>p,.feature-text .kicker,.feature-subtitle,.feature-text>.btn,.ap-leader .kicker,.ap-lead,.ap-map .kicker,.detail .kicker,.detail p';
+  const TEXTES='.section-head p,.section-head .kicker,.section-head .text-link,.gallery-head p,.feature-text>p,.feature-text .kicker,.feature-subtitle,.feature-text>.btn,.ap-leader .kicker,.ap-bio p,.ap-map .kicker,.detail .kicker,.detail p';
   const DEPUIS_GAUCHE='.service-row,.spec,.feature-points>div,.check-row,.ap-awards li,.ap-steps li,.notice,.article-content,.form-card,.filters,.catalog-top';
   const DEPUIS_DROITE='.side-card,.article-aside,.contact-card';
   const BALAYES='.case,.ap-team img,.real-gallery a,.project-gallery img';
