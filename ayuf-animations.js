@@ -35,12 +35,16 @@
     .ayuf-repere.vif{background:#e9a34d}.ayuf-repere.vif:after{border-color:#e9a34d;animation-duration:.8s}
     @keyframes ayufOnde{from{transform:scale(1);opacity:.9}to{transform:scale(4);opacity:0}}
     .ap-places li{cursor:default}
+    /* Cartes Afrique et Côte d’Ivoire : pièces qui s’assemblent, liaisons qui circulent */
+    .ap-carte.montee .liaisons path{stroke-dasharray:3 17;animation:ayufFlux 1.1s linear infinite}
+    @keyframes ayufFlux{to{stroke-dashoffset:-20}}
+    .ap-carte .lieux path{cursor:pointer}
     @media(max-width:740px){.ayuf-descendre{right:18px;bottom:20px;width:48px;height:48px}.ayuf-bande{padding:14px 0}}
   `;
   document.head.append(css);
 
   const BLOCS='.solution,.case,.news-card,.product,.model-card,.category-card,.service-row,.contact-card,.spec,.feature-points>div,.check-row,.form-card,.side-card,.wide-cta,.partners,.article-content,.article-aside,.notice,.filters,.ap-awards li,.ap-team img,.ap-steps li,.real-gallery a,.project-gallery img,.catalog-top';
-  const MEDIAS='.feature-photo,.detail-image,.leader-photo,.ap-portrait,.ayuf-carte';
+  const MEDIAS='.feature-photo,.detail-image,.leader-photo,.ap-portrait,.ayuf-carte,.ap-carte';
   const TEXTES='.section-head p,.section-head .kicker,.section-head .text-link,.gallery-head p,.feature-text>p,.feature-text .kicker,.feature-subtitle,.feature-text>.btn,.ap-leader .kicker,.ap-bio p,.ap-map .kicker,.detail .kicker,.detail p';
   const DEPUIS_GAUCHE='.service-row,.spec,.feature-points>div,.check-row,.ap-awards li,.ap-steps li,.notice,.article-content,.form-card,.filters,.catalog-top';
   const DEPUIS_DROITE='.side-card,.article-aside,.contact-card';
@@ -108,6 +112,7 @@
   function entree(el,rang){
     const delay=Math.min(rang,8)*.1,fini={clearProps:NETTOYER,delay};
     el.style.transition='none';
+    if(el.matches('.ap-carte')){assembler(el);return}
     if(el.matches(MEDIAS)){
       gsap.set(el,{opacity:1});
       gsap.fromTo(el,{clipPath:'inset(50% 50% 50% 50% round 60px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:1.35,ease:'power4.inOut',...fini});
@@ -160,6 +165,43 @@
       if(villes[i])tl.fromTo(villes[i],{scale:.3,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(2.4)',clearProps:NETTOYER},i*.28+.12);
     });
   }
+
+  // ---------- Cartes Afrique et Côte d’Ivoire : les pièces volent et s’assemblent,
+  // les lieux d’AYUF passent au rouge, puis les liaisons partent d’Abidjan
+  function assembler(el){
+    const q=s=>$$(s,el),zones=q('.zones path'),lieux=q('.lieux path'),liaisons=q('.liaisons path'),traits=q('.traits path'),points=q('.points circle'),noms=q('.noms text'),legende=$('figcaption',el);
+    const cadre=$('svg',el).viewBox.baseVal,cx=cadre.x+cadre.width/2,cy=cadre.y+cadre.height/2,hasard=gsap.utils.random;
+    const pieces=[...zones,...lieux],departs=pieces.map(p=>{const b=p.getBBox();return{x:(b.x+b.width/2-cx)*.75+hasard(-90,90),y:(b.y+b.height/2-cy)*.75+hasard(-90,90)}});
+    el.classList.remove('montee');
+    gsap.set(el,{opacity:1});
+    gsap.set(pieces,{x:i=>departs[i].x,y:i=>departs[i].y,rotation:()=>hasard(-80,80),scale:.35,opacity:0,transformOrigin:'50% 50%'});
+    gsap.set(lieux,{fill:'#005ebf'});
+    gsap.set([...points,...noms],{scale:0,opacity:0,transformOrigin:'50% 50%'});
+    gsap.set([...liaisons,...traits],{drawSVG:'0%',opacity:0});
+    gsap.set(legende,{y:30,opacity:0});
+    const tl=gsap.timeline({scrollTrigger:{trigger:el,start:'top 68%',once:true}});
+    tl.to(pieces,{x:0,y:0,rotation:0,scale:1,opacity:1,duration:1.25,ease:'expo.out',stagger:{amount:.75,from:'random'}},el.dataset.carte==='afrique'?0:.25)
+      .to(legende,{y:0,opacity:1,duration:.7,ease:'power3.out'},1.1)
+      .addLabel('lieux',1.9);
+    points.forEach((point,i)=>{
+      const nom=point.dataset.lieu,de=liste=>liste.filter(x=>x.dataset.lieu===nom),t=1.9+i*.42;
+      const traces=[...de(liaisons),...de(traits)];
+      if(traces.length)tl.set(traces,{opacity:1},t).to(traces,{drawSVG:'100%',duration:.6,ease:'power2.inOut'},t);
+      tl.to(de(lieux),{keyframes:[{scale:1.22,fill:'#ed1c24',duration:.28,ease:'power2.out'},{scale:1,duration:.7,ease:'elastic.out(1,.45)'}]},t+.3)
+        .to([point,...de(noms)],{scale:1,opacity:1,duration:.6,ease:'back.out(2.5)'},t+.35);
+    });
+    tl.add(()=>{gsap.set(liaisons,{clearProps:'strokeDasharray,strokeDashoffset'});el.classList.add('montee')});
+  }
+  // Survol d’un lieu : il se soulève sur les cartes et sa pastille répond
+  const lieuxCartes=$$('.ap-carte .lieux path'),nomLieu=t=>t.split('·')[0].trim();
+  const soulever=(nom,oui)=>{
+    const formes=lieuxCartes.filter(p=>p.dataset.lieu===nom&&p.closest('.montee')),puces=$$('.ap-places li').filter(l=>nomLieu(l.textContent)===nom);
+    if(formes.length)gsap.to(formes,{scale:oui?1.14:1,transformOrigin:'50% 50%',duration:oui?.35:.5,ease:oui?'back.out(3)':'power3.out',overwrite:'auto'});
+    if(puces.length)gsap.to(puces,{y:oui?-5:0,duration:.3});
+  };
+  [...lieuxCartes.map(p=>[p,p.dataset.lieu]),...$$('.ap-places li').map(l=>[l,nomLieu(l.textContent)])].forEach(([n,nom])=>{
+    n.addEventListener('pointerenter',()=>soulever(nom,true));n.addEventListener('pointerleave',()=>soulever(nom,false));
+  });
 
   // ---------- Accueil : bande de texte géante et bouton de défilement
   const accueil=document.getElementById('page-accueil'),bande=document.createElement('div');
