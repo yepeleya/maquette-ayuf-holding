@@ -64,38 +64,56 @@
   let contexte=null,observateur=null,passage=0;
   const polices=Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,700))]);
 
-  // ---------- Rideau : ouverture du site puis passage d'une page à l'autre
-  const lames=$$('i',rideau),marque=$('.ouverture-marque',rideau);
-  let leve,rideauLeve=new Promise(r=>leve=r),enPassage=false;
+  // ---------- Écran de chargement, repris en plus court au changement de page
+  const [haut,bas]=$$(':scope>i',rideau),marque=$('.ouverture-marque',rideau),ciel=$('.ol-ciel',rideau),maison=$('.ol-maison',rideau),ayuf=$$('.ol-ayuf path',rideau),holding=$$('.ol-holding path',rideau),jauge=$('.ol-jauge span',rideau),chiffre=$('.ol-jauge b',rideau);
+  let leve,rideauLeve=new Promise(r=>leve=r),enPassage=false,sortie=null,passages=0;
   rideau.style.animation='none';
   const attend=ms=>new Promise(r=>setTimeout(r,ms));
+  // Le logo s'assemble : le ciel descend, la maison monte, le toit apparaît entre les deux
+  function assemblerLogo(v=1){
+    return gsap.timeline({defaults:{ease:'power4.out'}})
+      .fromTo(ciel,{y:-130,opacity:0},{y:0,opacity:1,duration:.8*v},0)
+      .fromTo(maison,{y:150,opacity:0},{y:0,opacity:1,duration:.8*v},.08*v)
+      .fromTo(ayuf,{y:60,opacity:0},{y:0,opacity:1,duration:.5*v,stagger:.06*v,ease:'back.out(2)'},.5*v)
+      .fromTo(holding,{y:80,opacity:0},{y:0,opacity:1,duration:.55*v,stagger:.045*v,ease:'back.out(1.8)'},.6*v);
+  }
+  // L'écran s'ouvre en deux le long du toit
   function ouvrirRideau(){
-    gsap.timeline({onComplete:()=>rideau.classList.add('prete')})
-      .to(marque,{y:-70,opacity:0,duration:.35,ease:'power2.in'})
-      .to(lames,{yPercent:-101,duration:.75,ease:'power4.inOut',stagger:.07},.15)
-      .add(()=>leve(),.42);
+    sortie=gsap.timeline({onComplete:()=>rideau.classList.add('prete')})
+      .to(marque,{scale:1.25,opacity:0,duration:.35,ease:'power2.in'})
+      .to(haut,{yPercent:-64,duration:.95,ease:'power4.inOut'},.12)
+      .to(bas,{yPercent:70,duration:.95,ease:'power4.inOut'},.12)
+      .add(()=>leve(),.5);
   }
   (async()=>{
-    await polices;
     const direct=location.hash.length>1&&location.hash!=='#accueil';
-    const nom=new SplitText($('b',marque),{type:'chars'});
-    gsap.timeline({onComplete:ouvrirRideau,defaults:{ease:'power3.out'}})
-      .fromTo($('path',marque),{drawSVG:'50% 50%'},{drawSVG:'0% 100%',duration:direct?.4:.8,ease:'power3.inOut'})
-      .from(nom.chars,{yPercent:120,duration:.55,stagger:.03},direct?.1:.35)
-      .fromTo($('span',marque),{scaleX:0},{scaleX:1,duration:direct?.4:.75,ease:'power2.inOut'},direct?.1:.45);
-    await attend(5000);leve();rideau.classList.add('prete'); // jamais bloqué, même sur un appareil lent
+    rideau.classList.add('vive');
+    const logo=assemblerLogo(direct?.7:1);
+    // La jauge suit le vrai chargement : police et images visibles de la page
+    const images=$$('.page.active img').filter(i=>i.loading!=='lazy'&&!i.complete).slice(0,12);
+    const taches=[polices,...images.map(i=>new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}))];
+    const part={v:0};let faites=0;
+    const avancer=(v,duration)=>new Promise(r=>gsap.to(part,{v,duration,ease:'power2.out',overwrite:true,onComplete:r,onUpdate:()=>{jauge.style.setProperty('--part',part.v);chiffre.textContent=Math.round(part.v*100)+' %'}}));
+    avancer(.35,.6);
+    taches.forEach(t=>t.then(()=>{faites++;if(faites<taches.length)avancer(Math.max(part.v,.35+.55*faites/taches.length),.4)}));
+    await Promise.race([Promise.all([Promise.all(taches),attend(direct?500:900)]),attend(3500)]); // jamais bloqué, même avec une connexion lente
+    await Promise.all([avancer(1,.45),logo.then()]);
+    await attend(direct?60:220);
+    ouvrirRideau();
+    await attend(1500);if(passages)return;leve();rideau.classList.add('prete');
   })();
   function transition(changer){
     if(enPassage){changer();return}
-    enPassage=true;rideauLeve=new Promise(r=>leve=r);
-    gsap.killTweensOf([...lames,marque]);
-    rideau.classList.remove('prete');
-    gsap.set(marque,{y:0,opacity:0});
+    enPassage=true;passages++;sortie?.kill();leve();rideauLeve=new Promise(r=>leve=r);
+    gsap.killTweensOf([haut,bas,marque]);
+    rideau.classList.remove('prete');rideau.classList.add('passage');
+    gsap.set(marque,{scale:1,opacity:0});
     gsap.timeline()
-      .fromTo(lames,{yPercent:101},{yPercent:0,duration:.42,ease:'power3.inOut',stagger:.04})
-      .fromTo(marque,{opacity:0,scale:.85},{opacity:1,scale:1,duration:.25},.28)
-      .fromTo($('path',marque),{drawSVG:'50% 50%'},{drawSVG:'0% 100%',duration:.4,ease:'power2.out'},.28)
-      .add(()=>{changer();enPassage=false;ouvrirRideau()},.72);
+      .fromTo(haut,{yPercent:-64},{yPercent:0,duration:.48,ease:'power3.inOut'},0)
+      .fromTo(bas,{yPercent:70},{yPercent:0,duration:.48,ease:'power3.inOut'},0)
+      .set(marque,{opacity:1},.3)
+      .add(assemblerLogo(.45),.3)
+      .add(()=>{changer();enPassage=false;ouvrirRideau()},.95);
   }
 
   // ---------- Titres et blocs
