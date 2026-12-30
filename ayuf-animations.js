@@ -30,12 +30,12 @@
     @keyframes ayufZoom{from{transform:scale(1.3)}to{transform:scale(1.04)}}
     /* Carte : repères qui pulsent */
     .ayuf-carte{position:relative}.ayuf-carte>img{width:100%;height:auto;display:block;background:#fff;border-radius:var(--radius)}
-    .ayuf-repere{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:#f60b22;box-shadow:0 0 0 3px #fff}
-    .ayuf-repere:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #f60b22;animation:ayufOnde 1.9s ease-out infinite}
+    .ayuf-repere{position:absolute;width:2%;aspect-ratio:1;margin:-1.4% 0 0 -1%;border-radius:50%;background:#f60b22}
+    .ayuf-repere:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #f60b22;animation:ayufOnde 1.9s ease-out infinite}
     .ayuf-repere.vif{background:#e9a34d}.ayuf-repere.vif:after{border-color:#e9a34d;animation-duration:.8s}
     @keyframes ayufOnde{from{transform:scale(1);opacity:.9}to{transform:scale(4);opacity:0}}
     .ap-places li{cursor:default}
-    @media(max-width:740px){.ayuf-repere{width:12px;height:12px;margin:-6px}.ayuf-descendre{right:18px;bottom:20px;width:48px;height:48px}.ayuf-bande{padding:14px 0}}
+    @media(max-width:740px){.ayuf-descendre{right:18px;bottom:20px;width:48px;height:48px}.ayuf-bande{padding:14px 0}}
   `;
   document.head.append(css);
 
