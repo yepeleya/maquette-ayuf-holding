@@ -1,5 +1,5 @@
 // Animations de la maquette AYUF (GSAP, ScrollTrigger, SplitText et Lenis, sans 3D).
-// La scène « Nos équipes en action », son carrousel et la carte ne sont jamais touchés ici.
+// La scène « Nos équipes en action », son carrousel et les cartes ne sont jamais touchés ici.
 (() => {
   if(!window.gsap||!window.ScrollTrigger||!window.SplitText||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   gsap.registerPlugin(ScrollTrigger,SplitText);
@@ -16,9 +16,9 @@
   document.head.append(css);
 
   const IGNORER='#events-showcase,.map-layout,dialog';
-  const BLOCS='.solution,.case,.news-card,.product,.model-card,.category-card,.service-row,.contact-card,.spec,.feature-points>div,.check-row,.form-card,.side-card,.wide-cta,.partners,.article-content,.article-aside,.notice,.filters';
-  const MEDIAS='.feature-photo,.detail-image,.leader-photo';
-  const TEXTES='.section-head p,.section-head .kicker,.section-head .text-link,.gallery-head p,.feature-text>p,.feature-subtitle,.feature-text>.btn,.leader-copy>p,.leader-copy>.btn,.leader-copy>.kicker';
+  const BLOCS='.solution,.case,.news-card,.product,.model-card,.category-card,.service-row,.contact-card,.spec,.feature-points>div,.check-row,.form-card,.side-card,.wide-cta,.partners,.article-content,.article-aside,.notice,.filters,.ap-awards li,.ap-team img,.ap-steps li';
+  const MEDIAS='.feature-photo,.detail-image,.leader-photo,.ap-portrait';
+  const TEXTES='.section-head p,.section-head .kicker,.section-head .text-link,.gallery-head p,.feature-text>p,.feature-subtitle,.feature-text>.btn,.leader-copy>p,.leader-copy>.btn,.leader-copy>.kicker,.ap-leader .kicker,.ap-lead';
   const NETTOYER='transform,opacity,visibility,clipPath,transition,willChange';
 
   // Défilement souple, seulement à la souris : le défilement tactile reste celui du téléphone.
