@@ -37,7 +37,7 @@
   `;
   document.head.append(css);
 
-  const BLOCS='.ap-places li,.solution,.case,.news-card,.product,.model-card,.category-card,.service-row,.contact-card,.spec,.feature-points>div,.check-row,.form-card,.side-card,.wide-cta,.partenaires,.article-content,.article-aside,.notice,.filters,.ap-awards li,.ap-team img,.ap-steps li,.real-gallery a,.project-gallery img,.catalog-top';
+  const BLOCS='.ap-places li,.solution,.case,.news-card,.product,.model-card,.category-card,.service-row,.contact-card,.spec,.feature-points>div,.check-row,.form-card,.side-card,.wide-cta,.logos-partenaires,.partenaires,.article-content,.article-aside,.notice,.filters,.ap-awards li,.ap-team img,.ap-steps li,.real-gallery a,.project-gallery img,.catalog-top';
   const MEDIAS='.feature-photo,.detail-image,.leader-photo,.ap-portrait,.ap-carte';
   const TEXTES='.section-head p,.section-head .kicker,.section-head .text-link,.gallery-head p,.feature-text>p,.feature-text .kicker,.feature-subtitle,.feature-text>.btn,.ap-leader .kicker,.ap-bio p,.ap-map .kicker,.detail .kicker,.detail p';
   const DEPUIS_GAUCHE='.service-row,.spec,.feature-points>div,.check-row,.ap-awards li,.ap-steps li,.notice,.article-content,.form-card,.filters,.catalog-top';
@@ -127,6 +127,7 @@
     el.style.transition='none';
     if(el.matches('.ap-carte')){assembler(el);return}
     if(el.matches('.partenaires')){montrerPartenaires(el);return}
+    if(el.matches('.logos-partenaires')){montrerLogos(el);return}
     if(el.matches(MEDIAS)){
       gsap.set(el,{opacity:1});
       gsap.fromTo(el,{clipPath:'inset(50% 50% 50% 50% round 60px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:1.35,ease:'power4.inOut',...fini});
@@ -216,6 +217,40 @@
       p.addEventListener('click',()=>{honorer(p);pause=Date.now()+5000});
     });
     scene.addEventListener('pointerleave',()=>{retenu=false;pause=Date.now()+1200});
+  }
+
+  // ---------- Logos des partenaires : arrivée en vague, puis un cadre voyage d'un logo à l'autre
+  const mur=$('.logos-partenaires'),cases=mur?$$('li',mur):[];
+  let murVu=false,murRetenu=false,murPause=Infinity,vise=null,cadreLogo=null;
+  function viser(c,duration=.75){
+    vise=c;cases.forEach(x=>x.classList.toggle('vif',x===c));
+    const place={x:c.offsetLeft,y:c.offsetTop,width:c.offsetWidth,height:c.offsetHeight};
+    if(!+gsap.getProperty(cadreLogo,'opacity'))gsap.set(cadreLogo,place);
+    gsap.to(cadreLogo,{...place,opacity:1,duration,ease:'power4.inOut',overwrite:true});
+  }
+  function montrerLogos(el){
+    const colonnes=getComputedStyle(el).gridTemplateColumns.split(' ').length,rang=i=>(i%colonnes+Math.floor(i/colonnes))*.09;
+    gsap.set(el,{opacity:1});gsap.set(cadreLogo,{opacity:0});cases.forEach(c=>c.classList.remove('vif'));
+    gsap.fromTo(cases,{clipPath:'circle(0% at 50% 50%)',y:50},{clipPath:'circle(75% at 50% 50%)',y:0,duration:.95,ease:'power3.out',delay:rang,clearProps:'clipPath,transform'});
+    gsap.fromTo(cases.map(c=>$('img',c)),{scale:.2,rotation:i=>i%2?25:-25},{scale:1,rotation:0,duration:1.1,ease:'back.out(2)',delay:i=>rang(i)+.12,clearProps:'transform'});
+    murPause=Date.now()+1900;
+  }
+  if(mur){
+    cadreLogo=document.createElement('li');cadreLogo.className='cadre';cadreLogo.setAttribute('aria-hidden','true');mur.append(cadreLogo);
+    new IntersectionObserver(v=>{murVu=v[0].isIntersecting},{threshold:.15}).observe(mur);
+    const visible=c=>{const b=c.getBoundingClientRect();return b.top>90&&b.bottom<innerHeight};
+    setInterval(()=>{
+      if(!murVu||murRetenu||document.hidden||Date.now()<murPause)return;
+      const choix=cases.filter(c=>c!==vise&&visible(c));
+      if(choix.length)viser(gsap.utils.random(choix));
+      murPause=Date.now()+1900;
+    },150);
+    cases.forEach(c=>{
+      c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&murPause!==Infinity){murRetenu=true;viser(c,.4)}});
+      c.addEventListener('click',()=>{viser(c,.4);murPause=Date.now()+4000});
+    });
+    mur.addEventListener('pointerleave',()=>{murRetenu=false;murPause=Math.max(murPause,Date.now()+900)});
+    addEventListener('resize',()=>{if(vise)viser(vise,.01)});
   }
 
   // ---------- Accueil : bande de texte géante et bouton de défilement
