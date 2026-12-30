@@ -72,6 +72,7 @@
   // Le logo s'assemble : le ciel descend, la maison monte, le toit apparaît entre les deux
   function assemblerLogo(v=1){
     return gsap.timeline({defaults:{ease:'power4.out'}})
+      .to($('.ol-cadre',rideau),{opacity:0,duration:.35*v},.35*v)
       .fromTo(ciel,{y:-130,opacity:0},{y:0,opacity:1,duration:.8*v},0)
       .fromTo(maison,{y:150,opacity:0},{y:0,opacity:1,duration:.8*v},.08*v)
       .fromTo(ayuf,{y:60,opacity:0},{y:0,opacity:1,duration:.5*v,stagger:.06*v,ease:'back.out(2)'},.5*v)
