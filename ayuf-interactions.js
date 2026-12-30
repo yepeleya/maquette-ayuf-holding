@@ -14,7 +14,7 @@
     .product img,.model-card{cursor:pointer}
     .ayuf-dialog.large{width:min(980px,94vw)}
     .fiche{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
-    .ayuf-dialog .fiche>img{max-height:440px;height:400px;background:#fff;border:1px solid #dce3e7}
+    .fiche-vues{display:flex;gap:8px;margin-top:10px}.fiche-vues button{padding:0;border:1px solid #dce3e7;background:#fff;width:72px;height:72px;border-radius:6px;cursor:pointer;overflow:hidden}.ayuf-dialog .fiche-vues img{width:100%;height:100%;object-fit:cover}.ayuf-dialog .fiche-visuel>img{max-height:440px;height:400px;background:#fff;border:1px solid #dce3e7}
     .fiche p{margin:0 0 14px;line-height:1.6}.fiche h3{font-size:17px;margin:20px 0 10px}
     .ayuf-dialog .fiche-prix{font-size:26px;font-weight:700;color:#0a2373;margin:0}.fiche-euros,.fiche-note{font-size:13px;color:#536875}
     .fiche dl{margin:0 0 14px;gap:0;grid-template-columns:minmax(110px,.8fr) 1.6fr}.fiche dt,.fiche dd{padding:9px 0;border-top:1px solid #dce3e7}
@@ -28,7 +28,7 @@
     .recu table{width:100%;border-collapse:collapse;font-size:14px}.recu th{text-align:left;background:#eef3f8;font-size:12px}
     .recu th,.recu td{padding:9px 8px;border-bottom:1px solid #dce3e7;vertical-align:top}.recu .n{text-align:right;white-space:nowrap}
     .recu tfoot td{font-weight:700;font-size:16px;border-bottom:0}.recu-note{font-size:13px;color:#536875;margin:16px 0 0}
-    @media(max-width:740px){.fiche{grid-template-columns:1fr;gap:16px}.ayuf-dialog .fiche>img{height:240px}.recu .pu{display:none}.ayuf-dialog-inner{padding:18px}.recu-tete{margin:-18px -18px 18px;padding:18px}.ayuf-dialog .recu-tete h2{font-size:21px;padding-right:30px}}
+    @media(max-width:740px){.fiche{grid-template-columns:1fr;gap:16px}.ayuf-dialog .fiche-visuel>img{height:240px}.recu .pu{display:none}.ayuf-dialog-inner{padding:18px}.recu-tete{margin:-18px -18px 18px;padding:18px}.ayuf-dialog .recu-tete h2{font-size:21px;padding-right:30px}}
   `;
   document.head.appendChild(style);
   function dialog(){
@@ -62,7 +62,13 @@
     photo.onerror=()=>{photo.onerror=null;photo.src=image.currentSrc||image.src};
     const group=card.dataset.group!=null?window.productGalleryGroups?.[card.dataset.group]:null;
     const layout=el('div',null,'fiche'),infos=el('div');
-    layout.append(photo,infos);body.append(layout);
+    const visuel=el('div',null,'fiche-visuel');visuel.append(photo);
+    if(fiche?.i?.length>1){
+      const vues=el('div',null,'fiche-vues');
+      fiche.i.forEach((src,i)=>{const b=el('button'),m=el('img');b.type='button';b.setAttribute('aria-label',`Photo ${i+1} de ${name}`);m.src=src;m.alt='';b.append(m);b.onclick=()=>{photo.src=src};vues.append(b)});
+      visuel.append(vues);
+    }
+    layout.append(visuel,infos);body.append(layout);
     if(add){const t=tarif(card);infos.append(el('p',t.texte,'fiche-prix'));if(t.euros)infos.append(el('p',t.euros,'fiche-euros'))}
     const texte=fiche?.d||group?.note;if(texte)infos.append(el('p',texte));
     infos.append(el('h3','Caractéristiques'));

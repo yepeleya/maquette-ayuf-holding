@@ -1,7 +1,7 @@
-// Caractéristiques reprises des fiches publiques de la boutique Parc des Expositions.
+// Boutique AYUF : catalogues publics du Parc des Expositions et d’Equip Auto réunis, sans doublons.
 window.ayufProduits=[
  {
-  "d": "Armoire climatisée conçue pour protéger vos équipements sensibles. Idéale pour salles serveurs, installations industrielles et environnements techniques.",
+  "d": "Offrez à vos événements une gestion technique irréprochable avec nos armoires climatisées pour salons et foires.",
   "s": [
    [
     "Référence",
@@ -38,6 +38,22 @@ window.ayufProduits=[
   ],
   "i": [
    "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/armoires11.jpg"
+  ]
+ },
+ {
+  "d": "Armoire YADINA spacieuse et robuste, idéale pour rangement domestique ou professionnel. Design moderne et durable pour organiser efficacement vos espaces.",
+  "s": [
+   [
+    "Dimensions",
+    "80 cm × 40 cm × H 80 cm"
+   ],
+   [
+    "Référence",
+    "CUP B13"
+   ]
+  ],
+  "i": [
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/armoire-simple.png"
   ]
  },
  {
@@ -129,6 +145,29 @@ window.ayufProduits=[
   ]
  },
  {
+  "d": "Habillage de la face avant de votre comptoir aux couleurs de votre marque : logo, visuels et coloris s’adaptent à votre identité.",
+  "s": [],
+  "i": [
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/Comptoir-de-marque-AS.jpg"
+  ]
+ },
+ {
+  "d": "Habillage des faces latérales de votre comptoir aux couleurs de votre marque : logo, visuels et coloris s’adaptent à votre identité.",
+  "s": [
+   [
+    "Face latérale droite",
+    "12 500 FCFA"
+   ],
+   [
+    "Face latérale gauche",
+    "12 500 FCFA"
+   ]
+  ],
+  "i": [
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/Comptoir-de-marque-AS.jpg"
+  ]
+ },
+ {
   "d": "Porte-brochures pratique et élégant, idéal pour présenter catalogues, brochures ou flyers. Parfait pour bureaux, salons, commerces ou événements.",
   "s": [
    [
@@ -142,6 +181,26 @@ window.ayufProduits=[
   ],
   "i": [
    "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/Sans-titre-2-1.jpg"
+  ]
+ },
+ {
+  "d": "Canapé deux places de luxe, élégant et confortable. Idéal pour salons ou espaces lounge, alliant style raffiné et finition haut de gamme.",
+  "s": [
+   [
+    "Dimensions",
+    "L 76 × P 63 × l 129 × H 77 cm"
+   ],
+   [
+    "Hauteur d’assise",
+    "45,5 cm"
+   ],
+   [
+    "Référence",
+    "FAUT L098"
+   ]
+  ],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/Canape-2-places-gris.jpg"
   ]
  },
  {
@@ -172,12 +231,16 @@ window.ayufProduits=[
     "45,5 cm"
    ],
    [
+    "Coloris",
+    "Gris, Noir"
+   ],
+   [
     "Référence",
-    "CAN C027"
+    "FAUT L098"
    ]
   ],
   "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/fauteuil7.jpg"
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/sofa-1.jpg"
   ]
  },
  {
@@ -192,20 +255,30 @@ window.ayufProduits=[
     "45,5 cm"
    ],
    [
-    "Coloris",
-    "Gris, Noir"
-   ],
-   [
     "Référence",
-    "FAUT L098"
+    "CAN C027"
    ]
   ],
   "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/sofa-1.jpg"
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/fauteuil7.jpg"
   ]
  },
  {
-  "d": "Canapé une place noir avec pieds chromés, élégant et confortable. Idéal pour salons, bureaux ou espaces lounge, alliant style moderne et robustesse.",
+  "d": "Canapé trois places noir de luxe, élégant et confortable. Idéal pour salons ou espaces lounge, alliant style raffiné et finition haut de gamme.",
+  "s": [],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/Gemini_Generated_Image_sjlmalsjlmalsjlm.jpeg"
+  ]
+ },
+ {
+  "d": "Canapé trois places noir de luxe, élégant et confortable. Idéal pour salons ou espaces lounge, alliant style raffiné et finition haut de gamme.",
+  "s": [],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/Gemini_Generated_Image_t83pqht83pqht83p.jpeg"
+  ]
+ },
+ {
+  "d": "Canapé une place avec pieds chromés, élégant et confortable. Idéal pour salons, bureaux ou espaces lounge, alliant style moderne et robustesse.",
   "s": [
    [
     "Dimensions",
@@ -305,7 +378,19 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "Chaise transparente contemporaine au design élégant et moderne. Légère, résistante et raffinée, elle apporte une touche de style à tout type d’espace.",
+  "d": "Chaise blanche contemporaine au design moderne et élégant. Confortable, stable et polyvalente, elle s’intègre parfaitement aux bureaux, salles ou événements.",
+  "s": [
+   [
+    "Référence",
+    "CHA FV13"
+   ]
+  ],
+  "i": [
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise15.jpg"
+  ]
+ },
+ {
+  "d": "Chaise bleue contemporaine au design élégant et moderne. Légère, résistante et raffinée, elle apporte une touche de style à tout type d’espace.",
   "s": [
    [
     "Référence",
@@ -313,7 +398,7 @@ window.ayufProduits=[
    ]
   ],
   "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise9.jpg"
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/05/Gemini_Generated_Image_se4edwse4edwse4e.jpeg"
   ]
  },
  {
@@ -361,10 +446,34 @@ window.ayufProduits=[
   ]
  },
  {
+  "d": "Chaise de conférence élégante et confortable, parfaite pour salles de réunion, séminaires ou bureaux. Design moderne, assise ergonomique et grande durabilité.",
+  "s": [
+   [
+    "Référence",
+    "MD D89"
+   ]
+  ],
+  "i": [
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise-conf.jpg"
+  ]
+ },
+ {
   "d": "Cette chaise blanche en polypropylène moulé associe légèreté et style contemporain. Son dossier perforé, orné d’un motif de petits points circulaires, apporte une touche graphique tout en favorisant l’aération et l’allègement visuel de la pièce. L’assise large et ergonomique, aux lignes courbes et épurées, repose sur quatre pieds fins et effilés, légèrement évasés pour une bonne stabilité. Sans accoudoirs, cette chaise empilable est conçue pour un usage intensif, aussi bien en intérieur qu’en extérieur (terrasse, jardin, véranda), grâce à sa résistance aux intempéries et son entretien facile. Son design simple et intemporel, en blanc, s’adapte à de nombreux styles de décoration, du salon à la salle à manger en passant par les espaces de restauration.",
   "s": [],
   "i": [
    "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/06/chaise.jpeg"
+  ]
+ },
+ {
+  "d": "Chaise grise contemporaine au design moderne et élégant. Confortable, stable et polyvalente, elle s’intègre parfaitement aux bureaux, salles ou événements.",
+  "s": [
+   [
+    "Référence",
+    "CHA FV14"
+   ]
+  ],
+  "i": [
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise16.jpg"
   ]
  },
  {
@@ -393,6 +502,18 @@ window.ayufProduits=[
   ],
   "i": [
    "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise-7.jpg"
+  ]
+ },
+ {
+  "d": "Chaise noire contemporaine au design moderne et élégant. Confortable, stable et polyvalente, elle s’intègre parfaitement aux bureaux, salles ou événements.",
+  "s": [
+   [
+    "Référence",
+    "CHA FV12"
+   ]
+  ],
+  "i": [
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise14.jpg"
   ]
  },
  {
@@ -428,7 +549,7 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "Chaise transparente contemporaine au design élégant et moderne. Légère, résistante et raffinée, elle apporte une touche de style à tout type d’espace.",
+  "d": "Chaise verte contemporaine au design élégant et moderne. Légère, résistante et raffinée, elle apporte une touche de style à tout type d’espace.",
   "s": [
    [
     "Référence",
@@ -472,51 +593,31 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "Chaises blanches contemporaines au design moderne et élégant. Confortables, stables et polyvalentes, elles s’intègrent parfaitement aux bureaux, salles ou événements.",
+  "d": "Comptoir de marque AS au design moderne et fonctionnel. Idéal pour stands, expositions ou points de vente, alliant élégance et praticité professionnelle.",
   "s": [
    [
+    "Longueur",
+    "1 m"
+   ],
+   [
+    "Largeur",
+    "45 cm"
+   ],
+   [
+    "Hauteur",
+    "1 m"
+   ],
+   [
+    "Surface imprimable",
+    "78 cm × 102 cm"
+   ],
+   [
     "Référence",
-    "CHA FV13"
+    "DES O09"
    ]
   ],
   "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise15.jpg"
-  ]
- },
- {
-  "d": "Chaise de conférence élégante et confortable, parfaite pour salles de réunion, séminaires ou bureaux. Design moderne, assise ergonomique et grande durabilité.",
-  "s": [
-   [
-    "Référence",
-    "MD D89"
-   ]
-  ],
-  "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise-conf.jpg"
-  ]
- },
- {
-  "d": "Chaises grises contemporaines au design moderne et élégant. Confortables, stables et polyvalentes, elles s’intègrent parfaitement aux bureaux, salles ou événements.",
-  "s": [
-   [
-    "Référence",
-    "CHA FV14"
-   ]
-  ],
-  "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise16.jpg"
-  ]
- },
- {
-  "d": "Chaises noires contemporaines au design moderne et élégant. Confortables, stables et polyvalentes, elles s’intègrent parfaitement aux bureaux, salles ou événements.",
-  "s": [
-   [
-    "Référence",
-    "CHA FV12"
-   ]
-  ],
-  "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise14.jpg"
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/Comptoir-de-marque-AS.jpg"
   ]
  },
  {
@@ -545,34 +646,6 @@ window.ayufProduits=[
   ],
   "i": [
    "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/Comptoir-de-marque-AS-bon.png"
-  ]
- },
- {
-  "d": "Comptoir de marque AS au design moderne et fonctionnel. Idéal pour stands, expositions ou points de vente, alliant élégance et praticité professionnelle.",
-  "s": [
-   [
-    "Longueur",
-    "1 m"
-   ],
-   [
-    "Largeur",
-    "45 cm"
-   ],
-   [
-    "Hauteur",
-    "1 m"
-   ],
-   [
-    "Surface imprimable",
-    "78 cm × 102 cm"
-   ],
-   [
-    "Référence",
-    "DES O09"
-   ]
-  ],
-  "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/Comptoir-de-marque-AS.jpg"
   ]
  },
  {
@@ -675,6 +748,25 @@ window.ayufProduits=[
   ]
  },
  {
+  "d": "Fauteuil club, siège individuel au design classique et élégant. Confortable et robuste, idéal pour salons, bureaux ou espaces lounge.",
+  "s": [],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/fauteuil-club-grand.jpg"
+  ]
+ },
+ {
+  "d": "Fauteuil club, siège individuel au design classique et élégant. Confortable et robuste, idéal pour salons, bureaux ou espaces lounge.",
+  "s": [
+   [
+    "Dimensions",
+    "L 45 × l 39 × P 39 cm ; hauteur 57 cm"
+   ]
+  ],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/fauteuil-club-blanc-petit.jpg"
+  ]
+ },
+ {
   "d": "Fauteuil club individuel capitonné noir, élégant et confortable. Idéal pour salons, bureaux ou espaces lounge, alliant style classique et finition haut de gamme.",
   "s": [
    [
@@ -747,15 +839,15 @@ window.ayufProduits=[
   "s": [
    [
     "Hauteur",
-    "1 m à 1,80 m"
+    "1 m à 1,20 m"
    ],
    [
     "Référence",
-    "PVS S298"
+    "PVS S259"
    ]
   ],
   "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/vase1.jpg"
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/vase4.jpg"
   ]
  },
  {
@@ -779,15 +871,15 @@ window.ayufProduits=[
   "s": [
    [
     "Hauteur",
-    "1 m à 1,20 m"
+    "1 m à 1,80 m"
    ],
    [
     "Référence",
-    "PVS S259"
+    "PVS S298"
    ]
   ],
   "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/vase4.jpg"
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/vase1.jpg"
   ]
  },
  {
@@ -911,6 +1003,22 @@ window.ayufProduits=[
   ]
  },
  {
+  "d": "Équipez-vous d’une solution tout-en-un fiable : impression, numérisation, copie et télécopie dans un seul appareil, avec une mémoire renforcée pour traiter vos documents volumineux sans ralentissement.",
+  "s": [
+   [
+    "Fonctions",
+    "Impression, numérisation, copie et télécopie"
+   ],
+   [
+    "Inclus",
+    "1 ramette de papier A4 de 500 feuilles"
+   ]
+  ],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/07/imprimante.jpg"
+  ]
+ },
+ {
   "d": "Location de lave-mains mobiles à Abidjan. Pratique et hygiénique pour vos événements, chantiers et espaces extérieurs.",
   "s": [
    [
@@ -971,7 +1079,23 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "Mange-debout au design moderne et robuste, idéale pour bars, cuisines ou espaces lounge. Élégante, pratique et facile à intégrer à tout intérieur.",
+  "d": "Mange-debout au design moderne et robuste, idéal pour bars, cuisines ou espaces lounge. Élégant, pratique et facile à intégrer à tout intérieur.",
+  "s": [
+   [
+    "Dimensions",
+    "72 cm × 1 m"
+   ],
+   [
+    "Référence",
+    "HIG T160"
+   ]
+  ],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2025/11/tables1.jpg"
+  ]
+ },
+ {
+  "d": "Mange-debout au design moderne et robuste, idéal pour bars, cuisines ou espaces lounge. Élégant, pratique et facile à intégrer à tout intérieur.",
   "s": [
    [
     "Dimensions",
@@ -1011,11 +1135,11 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "Machine à café compacte accompagnée d’un paquet de capsules. Pratique et rapide, idéale pour bureaux, cuisines ou espaces lounge.",
+  "d": "Pack de 10 capsules pour machine à café, idéal pour bureaux, cuisines ou espaces lounge.",
   "s": [
    [
     "Conditionnement",
-    "1 paquet de capsules"
+    "10 capsules"
    ],
    [
     "Référence",
@@ -1048,7 +1172,7 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "",
+  "d": "Apportez une touche de modernité et d’élégance à vos présentations avec ce pupitre en plexiglass transparent.",
   "s": [
    [
     "Dimensions",
@@ -1080,7 +1204,7 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "",
+  "d": "Découvrez notre gamme de routeurs 4G haut débit, conçue pour vous offrir une connexion Internet rapide, stable et sans compromis. Profitez d’une performance optimale et d’une installation simple pour tous vos besoins de connectivité.",
   "s": [
    [
     "Information",
@@ -1105,6 +1229,22 @@ window.ayufProduits=[
   ],
   "i": [
    "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/equipement7.jpg"
+  ]
+ },
+ {
+  "d": "Table basse rectangulaire moderne et élégante, avec plateau en verre noir et structure en métal.",
+  "s": [
+   [
+    "Dimensions",
+    "L 120 × P 60 × H 40 cm"
+   ],
+   [
+    "Référence",
+    "TAB T160"
+   ]
+  ],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/table-basse.jpg"
   ]
  },
  {
@@ -1151,6 +1291,25 @@ window.ayufProduits=[
   ]
  },
  {
+  "d": "Table de stand, légère et robuste, idéale pour salons, foires, expositions et événements. Montage rapide sans outils, plateau facile à nettoyer et transport pratique. Parfaite pour présenter vos produits et accueillir vos visiteurs avec un rendu professionnel.",
+  "s": [],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/10/Table.jpg"
+  ]
+ },
+ {
+  "d": "Un classique indémodable. La table rectangulaire s’adapte à tous les intérieurs avec simplicité et élégance.",
+  "s": [
+   [
+    "Dimensions",
+    "L 1,2 m × l 75 cm × H 72 cm"
+   ]
+  ],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/05/TABLE-RECTANGULAIRE-POUR-8-10.jpg"
+  ]
+ },
+ {
   "d": "Un classique indémodable. La table rectangulaire s’adapte à tous les intérieurs avec simplicité et élégance.",
   "s": [
    [
@@ -1167,7 +1326,7 @@ window.ayufProduits=[
   "s": [
    [
     "Dimensions",
-    "30 cm × 33 cm ; hauteur d’assise 76 cm"
+    "Grande table : L 120 × l 60 × H 45 cm ; petite table : L 60 × l 60 × H 40 cm"
    ]
   ],
   "i": [
@@ -1270,23 +1429,21 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "Tabouret de bar noir avec dossier au design moderne et confortable. Robuste et élégant, parfait pour bars, cuisines et espaces lounge.",
-  "s": [
-   [
-    "Dimensions",
-    "L 53 cm × W 43 cm × H 107 cm"
-   ],
-   [
-    "Référence",
-    "STO H120"
-   ]
-  ],
+  "d": "Tabouret de bar capitonné avec accoudoirs au design moderne et confortable. Robuste et élégant, parfait pour espaces lounge.",
+  "s": [],
   "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/chaise18.jpg"
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/chaise-haute-noire-1.jpg"
   ]
  },
  {
-  "d": "Tabouret de bar noir avec dossier au design moderne et confortable. Robuste et élégant, parfait pour bars, cuisines et espaces lounge.",
+  "d": "Tabouret de bar géométrique en similicuir blanc au design moderne et confortable. Robuste et élégant, parfait pour espaces lounge.",
+  "s": [],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/chaise-haute-blanche.jpg"
+  ]
+ },
+ {
+  "d": "Tabouret de bar avec dossier au design moderne et confortable. Robuste et élégant, parfait pour bars, cuisines et espaces lounge.",
   "s": [
    [
     "Coloris",
@@ -1302,19 +1459,33 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "Tapis élégant et confortable, idéal pour salons, chambres ou bureaux. Apporte chaleur, style et confort à vos espaces intérieurs.",
+  "d": "Tabouret de bar en coque noire au design moderne et confortable. Robuste et élégant, parfait pour vos salons, bars, cuisines et espaces lounge.",
+  "s": [],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/chaise-haute-noire.jpg"
+  ]
+ },
+ {
+  "d": "Tabouret de bar gris haut moderne avec coque au design moderne et confortable. Robuste et élégant, parfait pour bars, cuisines et espaces lounge.",
+  "s": [],
+  "i": [
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/chaise-haute-blanche.jpeg"
+  ]
+ },
+ {
+  "d": "Tabouret de bar avec dossier au design moderne et confortable. Robuste et élégant, parfait pour bars, cuisines et espaces lounge.",
   "s": [
    [
-    "Coloris",
-    "Bleu, Rouge, Vert"
+    "Dimensions",
+    "L 53 cm × W 43 cm × H 107 cm"
    ],
    [
     "Référence",
-    "SM 534"
+    "STO H120"
    ]
   ],
   "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/revetement.jpg"
+   "https://equipauto.ayuf-holding.com/wp-content/uploads/2026/09/chaise-haute-noire3.jpg"
   ]
  },
  {
@@ -1322,7 +1493,7 @@ window.ayufProduits=[
   "s": [
    [
     "Coloris",
-    "Bleu clair, Bleu foncé, Gris, Gris foncé, Marron"
+    "Bleu, Rouge, Vert, Bleu clair, Bleu foncé, Gris, Gris foncé, Marron"
    ],
    [
     "Référence",
@@ -1330,6 +1501,7 @@ window.ayufProduits=[
    ]
   ],
   "i": [
+   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/revetement.jpg",
    "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/revetement2.jpg"
   ]
  },
@@ -1350,7 +1522,7 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "Toilettes mobiles avec lave-mains à Abidjan. Idéal pour vos événements, chantiers et espaces extérieurs.",
+  "d": "Toilette mobile avec lave-mains à Abidjan. Idéale pour vos événements, chantiers et espaces extérieurs.",
   "s": [
    [
     "Hauteur extérieure",
@@ -1463,7 +1635,7 @@ window.ayufProduits=[
   ]
  },
  {
-  "d": "Donnez du style à vos stands et espaces d’exposition avec du coton gratté, souple et facile à installer.",
+  "d": "Donnez du style à vos stands et espaces d’exposition avec du velum traditionnel, souple et facile à installer.",
   "s": [
    [
     "Coloris",
@@ -1524,22 +1696,6 @@ window.ayufProduits=[
   ],
   "i": [
    "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/file_24_12.jpg"
-  ]
- },
- {
-  "d": "Armoire YADINA spacieuse et robuste, idéale pour rangement domestique ou professionnel. Design moderne et durable pour organiser efficacement vos espaces.",
-  "s": [
-   [
-    "Dimensions",
-    "80 cm × 40 cm × H 80 cm"
-   ],
-   [
-    "Référence",
-    "CUP B13"
-   ]
-  ],
-  "i": [
-   "https://parcdesexpositions.ayuf-holding.com/wp-content/uploads/2026/05/armoire-simple.png"
   ]
  }
 ];
